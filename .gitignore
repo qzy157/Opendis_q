@@ -1,34 +1,57 @@
-# === 通用构建/缓存产物 ===
+# === 通用构建及缓存产物 ===
 __pycache__
 *.o
 build
 cmake/sys.cmake.ext
 *.png
+.vscode/
 
 # === 模拟 restart / log / 可视化中间产物 ===
 *.exadis
 exadis.log
 *.vtk
+*.vtp
 vtk/
+*.sav*
+*.new*
+*.old*
+*_results
+
+# === 性能分析产物 ===
+*.nsys-rep
+*.sqlite
+
+# === DDD 模拟中间产物 ===
+config.*.data
+output*/**
+slurm-*.out
 
 # === bccTi 算例 ===
 bccTi/*/output/*
 bccTi/relax_*/
-!bccTi/*/output/stress_strain_dens.dat
-!bccTi/*/output/timer.dat
-!bccTi/*/slurm-*.out
 
 # === FCC cross-slip 算例 ===
-# 按文件类型忽略大文件，不忽略 output 目录本身——
-# 目录一旦被忽略，下面的 ! 白名单就永远失效（Git 硬性规则）
 a_test_cross_slip/**/config.*.data
 a_test_cross_slip/**/slurm-*.out
 a_test_cross_slip/**/output*/*.exadis
 
-# === 例外：放行关键结果 ===
+# === 保留关键模拟结果 ===
+!bccTi/*/output/stress_strain_dens.dat
+!bccTi/*/output/timer.dat
+!bccTi/*/slurm-*.out
+
 !a_test_cross_slip/**/output*/stress_strain_dens.dat
 !a_test_cross_slip/**/output*/timer.dat
-# DDD 中间构型输出，体积大且可复现，不入库
-config.*.data
-output/
-slurm-*.out
+
+# === 保留构建文件 ===
+!CMakeLists.txt
+
+# === 保留测试数据 ===
+!tests/*/*/input_data/*.dat
+!tests/*/*/ref_data/*.dat
+
+# === 保留 ParaDiS 输入文件 ===
+!examples/06_paradis/*.data
+
+# === 忽略用户应力场下载数据 ===
+tutorials/05_user_stress/*.npz*
