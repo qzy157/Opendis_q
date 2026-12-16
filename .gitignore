@@ -55,3 +55,5 @@ a_test_cross_slip/**/output*/*.exadis
 
 # === 忽略用户应力场下载数据 ===
 tutorials/05_user_stress/*.npz*
+# === SHPB 数据处理输出目录 ===
+SHPB/**/output/
