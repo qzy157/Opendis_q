@@ -23,7 +23,7 @@ vtk/
 
 # === DDD 模拟中间产物 ===
 config.*.data
-output*/**
+**/output*/**
 slurm-*.out
 
 # === bccTi 算例 ===
